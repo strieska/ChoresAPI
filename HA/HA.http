@@ -1,0 +1,6 @@
+@HA_HostAddress = http://localhost:5167
+
+GET {{HA_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
