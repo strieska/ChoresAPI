@@ -1,4 +1,4 @@
-namespace HA.Domain;
+namespace HA.Models;
 
 public class ChoreLog
 {

@@ -1,7 +1,7 @@
 namespace HA.Infrastructure;
 
-using HA.Domain;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 public class HaDbContext(DbContextOptions<HaDbContext> options) : DbContext(options)
 {

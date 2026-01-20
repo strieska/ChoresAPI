@@ -1,6 +1,5 @@
 namespace HA.Services;
 
-using Domain;
 using Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Models;
