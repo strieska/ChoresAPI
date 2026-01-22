@@ -19,10 +19,23 @@ public class ChoresController(ChoreAssignmentService assignmentService) : Contro
         return Ok(user.Name);
     }
 
+    /// <summary>
+    /// Records a completed chore in the system.
+    /// </summary>
+    /// <param name="choreId"></param>
+    /// <param name="userId"></param>
+    /// <returns>An <see cref="IActionResult"/> indicating the result of the operation, including success or failure information.</returns>
     [HttpPost("{choreId:int}/{userId:int}")]
-    public async Task<IActionResult> LogChore([FromBody] LogChoreRequest request)
+    public async Task<IActionResult> LogChore(int choreId, int userId)
     {
-        var result = await assignmentService.LogChoreDoneAsync(request);
-        return Ok();
+        var currentAssignee = await assignmentService.GetNextUserForChoreAsync(choreId);
+        if (currentAssignee.Id != userId)
+            return BadRequest("User is not currently assigned to this chore");
+        
+        var result = await assignmentService.LogChoreDoneAsync(choreId, userId);
+        var newAssignee = await assignmentService.GetNextUserForChoreAsync(choreId);
+        if (currentAssignee == newAssignee)
+            return Conflict("Failed to assign new user");
+        return Ok(newAssignee);
     }
 }
