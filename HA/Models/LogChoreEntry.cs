@@ -1,6 +1,6 @@
 namespace HA.Models;
 
-public sealed class LogChoreRequest
+public sealed class LogChoreEntry
 {
     public int ChoreId { get; init; }
     public int UserId { get; init; }
