@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace HA.Migrations
 {
     [DbContext(typeof(HaDbContext))]
-    [Migration("20260120114959_InitialCreate")]
+    [Migration("20260127213711_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -25,7 +25,7 @@ namespace HA.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("HA.Domain.Chore", b =>
+            modelBuilder.Entity("HA.Models.Chore", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -44,15 +44,14 @@ namespace HA.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
                     b.ToTable("Chores");
                 });
 
-            modelBuilder.Entity("HA.Domain.ChoreLog", b =>
+            modelBuilder.Entity("HA.Models.ChoreLog", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -74,14 +73,14 @@ namespace HA.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ChoreId");
+                    b.HasIndex("DoneAt");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("ChoreId", "UserId");
 
                     b.ToTable("ChoreLogs");
                 });
 
-            modelBuilder.Entity("HA.Domain.User", b =>
+            modelBuilder.Entity("HA.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -94,31 +93,11 @@ namespace HA.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
                     b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("HA.Domain.ChoreLog", b =>
-                {
-                    b.HasOne("HA.Domain.Chore", "Chore")
-                        .WithMany()
-                        .HasForeignKey("ChoreId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("HA.Domain.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Chore");
-
-                    b.Navigation("User");
                 });
 #pragma warning restore 612, 618
         }

@@ -11,30 +11,33 @@ public class HaDbContext(DbContextOptions<HaDbContext> options) : DbContext(opti
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Chore>(e =>
-        {
-            e.Property(x => x.Name).IsRequired().HasMaxLength(100);
-        });
+        base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<User>(e =>
-        {
-            e.Property(x => x.Name).IsRequired().HasMaxLength(20);
-        });
+        // Chore primary key
+        modelBuilder.Entity<Chore>()
+            .HasKey(c => c.Id);
+        modelBuilder.Entity<Chore>()
+            .Property(c => c.Id)
+            .ValueGeneratedOnAdd();
 
-        modelBuilder.Entity<ChoreLog>(e =>
-        {
-            e.HasOne(x => x.Chore)
-                .WithMany()               // ← no navigation property
-                .HasForeignKey(x => x.ChoreId)
-                .OnDelete(DeleteBehavior.Restrict);
+        // User primary key
+        modelBuilder.Entity<User>()
+            .HasKey(u => u.Id);
+        modelBuilder.Entity<User>()
+            .Property(u => u.Id)
+            .ValueGeneratedOnAdd();
 
-            e.HasOne(x => x.User)
-                .WithMany()               // ← no navigation property
-                .HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+        // ChoreLog primary key
+        modelBuilder.Entity<ChoreLog>()
+            .HasKey(l => l.Id);
+        modelBuilder.Entity<ChoreLog>()
+            .Property(l => l.Id)
+            .ValueGeneratedOnAdd();
 
-            e.Property(x => x.DoneAt)
-                .IsRequired();
-        });
+        // Optional indexes for performance
+        modelBuilder.Entity<ChoreLog>()
+            .HasIndex(l => new { l.ChoreId, l.UserId });
+        modelBuilder.Entity<ChoreLog>()
+            .HasIndex(l => l.DoneAt);
     }
 }

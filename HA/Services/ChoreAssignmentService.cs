@@ -57,6 +57,6 @@ public class ChoreAssignmentService(HaDbContext db)
         return await db.ChoreLogs
             .Where(l => l.ChoreId == choreId)
             .OrderByDescending(l => l.DoneAt)
-            .FirstAsync();
+            .FirstOrDefaultAsync();
     }
 }
